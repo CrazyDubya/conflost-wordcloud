@@ -105,7 +105,7 @@ def logout():
 # Credit management functions
 def deduct_credit(user_id, amount=1, description="WordCloud generation"):
     """Deduct credits from user and record the transaction"""
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     if user and user.credits >= amount:
         user.credits -= amount
         
@@ -122,7 +122,7 @@ def deduct_credit(user_id, amount=1, description="WordCloud generation"):
 
 def add_credits(user_id, amount, description="Credit purchase"):
     """Add credits to a user's account and record the transaction"""
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     if user:
         user.credits += amount
         
